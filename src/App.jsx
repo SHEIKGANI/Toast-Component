@@ -1,61 +1,65 @@
-import useNotification from "./hooks/use-notification";
+import { useState } from "react";
 import "./App.css";
+import Notes from "./components/notes";
 
 function App() {
-  const { NotificationComponent, triggerNotification } =
-    useNotification("top-right");
+  const [notes, setNotes] = useState([
+    {
+      id: 1,
+      text: "Welcome to StickyNotes!",
+    },
+    {
+      id: 2,
+      text: "🖱️ Try Dragging Me Around Notes",
+    },
+    {
+      id: 3,
+      text: "💾 Saved to LocalStorage",
+    },
+    {
+      id: 4,
+      text: "🛑 Anti-Overlap Feature",
+    },
+  ]);
+
+  const [note, setNote] = useState("");
 
   return (
-    <div className="App">
-      {NotificationComponent}
-      <h1>Toast Component</h1>
-      <div className="btns">
+    <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "5px",
+          marginTop: "30px",
+        }}
+      >
+        <input
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          style={{
+            width: "300px",
+            height: "40px",
+            display: "flex",
+            borderRadius: "10px",
+          }}
+        />
         <button
-          onClick={() =>
-            triggerNotification({
-              type: "success",
-              message: "This is a success message!",
-              duration: 3000,
-              animation: "pop",
-            })
-          }
+          style={{
+            color: "white",
+            backgroundColor: "black",
+            borderRadius: "10px",
+          }}
+          onClick={() => {
+            setNotes([...notes, { id: notes.length + 1, text: note }]);
+            setNote("");
+          }}
         >
-          Show Success
-        </button>
-        <button
-          onClick={() =>
-            triggerNotification({
-              type: "info",
-              message: "This is an info message!",
-              duration: 3000,
-            })
-          }
-        >
-          Show Info
-        </button>
-        <button
-          onClick={() =>
-            triggerNotification({
-              type: "warning",
-              message: "This is a warning message!",
-              duration: 3000,
-            })
-          }
-        >
-          Show Warning
-        </button>
-        <button
-          onClick={() =>
-            triggerNotification({
-              type: "error",
-              message: "This is an error message!",
-              duration: 3000,
-            })
-          }
-        >
-          Show Error
+          Add Note
         </button>
       </div>
+      <Notes notes={notes} setNotes={setNotes} />
     </div>
   );
 }

@@ -1,0 +1,24 @@
+/* Apply the background to the entire application */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+
+  /* Background Image Configurations */
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyA3CxrAna9q95z9UEbN_SMddqSVjzDPJgbz5Sbwb35w&s=10"); /* Replace with your image link or local path */
+  background-size: cover; /* Scales the image to completely cover the screen */
+  background-position: center; /* Centers the image horizontally and vertically */
+  background-repeat: no-repeat; /* Prevents the image from tiling/repeating */
+  background-attachment: fixed; /* Keeps the background static while elements scroll */
+
+  /* Fallback color in case the image fails to load */
+  /* background-color: #f0f2f5; */
+
+  /* Optional: Smooth font rendering for your notes app */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
